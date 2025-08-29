@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Withdraw - PELUANG77</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; background:#f7f7f7;}
+
+    /* TOPBAR */
+ .topbar {
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 19px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    .menu-icon {
+      font-size: 40px;
+      cursor: pointer;
+      background: gold;
+      padding: 5px 10px;
+      border-radius: 5px;
+      color: white;
+    }
+    .logo {height: 50px;}
+
+    /* NAVBAR SCROLL */
+    .scroll-menu {
+      position: fixed;
+      top: 82px;
+      left: 0;
+      right: 0;
+      background: #333;
+      white-space: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      z-index: 999;
+    }
+    .scroll-menu::-webkit-scrollbar {display: none;}
+    .scroll-menu a {
+      display: inline-block;
+      padding: 14px 18px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .scroll-menu a:hover {
+      background: gold;
+      color: #111;
+      transform: scale(1.05);
+      border-radius: 6px;
+    }
+        /* SIDEBAR */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 1999;
+      display: none;
+    }
+    .overlay.active {display: block;}
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 90%;
+      max-width: 380px;
+      height: 100%;
+      background: #2a2a2a;
+      transition: left 0.35s ease;
+      z-index: 2000;
+      overflow-y: auto;
+      padding-bottom: 30px;
+    }
+    .sidebar.active {left: 0;}
+    .sidebar-header {
+      background: #1f1f1f;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sidebar-header img {height: 40px;}
+    .close-btn {font-size: 38px; cursor: pointer; color: #fff;}
+    .sidebar .guide {
+      background: #3a3a3a;
+      padding: 12px;
+      font-size: 16px;
+      border-bottom: 1px solid #444;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sidebar .guide i {color: gold;}
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 16px;
+    }
+    .menu-item {
+      background: #3a3a3a;
+      border-radius: 8px;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 15px;
+      transition: transform 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+      color: #fff;
+    }
+    .menu-item i {font-size: 26px;}
+    .menu-item:hover {transform: scale(1.05); background: #505050;}
+    .menu-item.whatsapp i {color: #25D366;}
+    .menu-item.telegram i {color: #229ED9;}
+    .menu-item.rtp i {color: #ff3b30;}
+    .menu-item.turnamen i {color: gold;}
+
+    /* NOTIFICATION */
+    .notification-container {
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 3000;
+    }
+    .notification {
+      background: #e63946;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-size: 15px;
+      min-width: 240px;
+      max-width: 320px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateX(100%);
+      animation: slideIn 0.3s forwards;
+    }
+    @keyframes slideIn {
+      to {opacity: 1; transform: translateX(0);}
+    }
+    @keyframes slideOut {
+      to {opacity: 0; transform: translateX(100%);}
+    }
+    
+    
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+        .navbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to right, orange, gold);
+      display: flex;
+      justify-content: space-around;
+      padding: 15px 0;
+      z-index: 1000;
+    }
+
+    .nav-item {
+      text-align: center;
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .nav-item i {
+      font-size: 24px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* FORM WITHDRAW */
+    .form-box {
+      background:#fff; margin:140px 15px 90px;
+      padding:20px; border-radius:8px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+    .form-box h3 {margin-bottom:15px; color:gold;}
+
+    .saldo-box {
+      background:#fafafa; padding:12px; border:1px solid #ddd;
+      border-radius:6px; margin-bottom:15px;
+    }
+
+    .rekening-box {
+      display:flex; align-items:center; gap:12px;
+      background:#f9f9f9; padding:12px; border:1px solid #ccc;
+      border-radius:6px; margin-bottom:20px;
+    }
+    .rekening-box img {width:60px;}
+    .rekening-box .info {font-size:14px;}
+
+    .nominal-btns {display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:1px;}
+    .nominal-btns button {
+      padding:12px; border:none; border-radius:6px;
+      background:#eee; font-weight:bold; cursor:pointer;
+    }
+    .nominal-btns button:hover {background:gold; color:#111;}
+
+    input[type="number"] {
+      width:100%; padding:10px; font-size:12px;
+      border:1px solid #ccc; border-radius:6px; margin-bottom:10px;
+    }
+
+    .btn {
+      width:100%; background:gold; color:#fff;
+      padding:14px; border:none; border-radius:6px;
+      font-size:16px; cursor:pointer;
+    }
+    .btn:hover {background:gold;}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <i class="fas fa-bars menu-icon" onclick="toggleSidebar()"></i>
+    <img src="logo.png" alt="Logo" class="logo">
+    <div style="width:40px"></div>
+  </div>
+
+  <!-- NAVBAR SCROLL -->
+  <div class="scroll-menu">
+    <a href="sports.html">Sports</a>
+    <a href="poker.html">Poker</a>
+    <a href="casino.html">Casino</a>
+    <a href="togel.html">Togel</a>
+    <a href="slot.html">Slot</a>
+    <a href="fishing.html">Fishing</a>
+    <a href="crash.html">New Crash</a>
+    <a href="arcade.html">New Arcade</a>
+    <a href="sabung Ayam.html">Sabung A</a>
+  </div>
+
+  <!-- SCROLL MENU -->
+  <div class="scroll-menu">
+    <a href="sports.html">Sports</a>
+    <a href="poker.html">Poker</a>
+    <a href="casino.html">Casino</a>
+    <a href="togel.html">Togel</a>
+    <a href="slot.html">Slot</a>
+    <a href="fishing.html">Fishing</a>
+    <a href="crash.html">Crash</a>
+    <a href="arcade.html">Arcade</a>
+  </div>
+
+    <!-- OVERLAY -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="logo.png" alt="Peluang77">
+      <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+    </div>
+    <div class="guide"><i class="fas fa-lightbulb"></i> Panduan Pemain</div>
+    <div class="menu-grid">
+      <a href="daftar.html" class="menu-item"><i class="fas fa-sign-out-alt"></i>Keluar</a>
+      <a href="akun.html" class="menu-item"><i class="fas fa-user"></i>Akun</a>
+      <a href="#promo" class="menu-item"><i class="fas fa-gift"></i>Promosi</a>
+      <a href="pengumuman.html" class="menu-item"><i class="fas fa-bullhorn"></i>Pengumuman</a>
+      <a href="javascript:void(0)" class="menu-item" onclick="showNotif('Anda Harus Menggunakan PC/Laptop.')">
+        <i class="fas fa-desktop"></i>Versi PC
+      </a>
+      <a href="javascript:void(0)" class="menu-item" onclick="showNotif('Aplikasi Tidak Tersedia.')">
+        <i class="fas fa-download"></i>Download APK
+      </a>
+      <a href="https://wa.me/628123456789" target="_blank" class="menu-item whatsapp"><i class="fab fa-whatsapp"></i>Whatsapp</a>
+      <a href="https://t.me/@JakaGacor" target="_blank" class="menu-item telegram"><i class="fab fa-telegram"></i>Telegram</a>
+      <a href="#rtp" class="menu-item rtp"><i class="fas fa-percentage"></i>RTP Slot</a>
+      <a href="#turnamen" class="menu-item turnamen"><i class="fas fa-trophy"></i>Turnamen</a>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION CONTAINER -->
+  <div class="notification-container" id="notification-container"></div>
+
+  <!-- FORM WITHDRAW -->
+  <div class="form-box">
+    <h3>Penarikan (Minimal Rp 50.000)</h3>
+    <div class="saldo-box">
+      Dompet Utama: <b id="saldo">Rp 0</b>
+      <i class="fas fa-sync-alt" style="cursor:pointer; margin-left:8px;" onclick="refreshSaldo()"></i>
+    </div>
+
+    <label>Pilih Rekening Penarikan :</label>
+    <div id="rekeningBox" class="rekening-box">
+      <img src="bank.png" alt="Bank">
+      <div class="info">
+        <div id="bankNama">-</div>
+        <div id="noRek">-</div>
+        <div id="atasNama">-</div>
+      </div>
+    </div>
+
+    <div class="nominal-btns">
+      <button onclick="setNominal(50000)">50.000</button>
+      <button onclick="setNominal(100000)">100.000</button>
+      <button onclick="setNominal(200000)">200.000</button>
+      <button onclick="setNominal(250000)">250.000</button>
+      <button onclick="setNominal(500000)">500.000</button>
+      <button onclick="setNominal(1000000)">1.000.000</button>
+    <h5>Minimal Penarikan Adalah 50.000</h5>
+    </div>
+
+    <input type="number" id="jumlah" placeholder="Total Penarikan">
+    <button class="btn" onclick="tarikDana()">Penarikan</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <a href="ui.html" class="nav-item"><i class="fas fa-home"></i>Home</a>
+    <a href="deposit.html" class="nav-item"><i class="fas fa-wallet"></i>Deposit</a>
+    <a href="javascript:void(0)" class="nav-item"><i class="fas fa-comments"></i>Live Chat</a>
+    <a href="akun.html" class="nav-item"><i class="fas fa-user"></i>Akun</a>
+  </div>
+
+<script>
+  let currentUser = localStorage.getItem("lastLogin");
+  let saldo = localStorage.getItem("saldo_" + currentUser) || 0;
+
+  function formatRupiah(angka){
+    return "Rp " + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  }
+  function refreshSaldo(){
+    document.getElementById("saldo").innerText = formatRupiah(saldo);
+  }
+  function setNominal(nominal){
+    document.getElementById("jumlah").value = nominal;
+  }
+  function showNotif(pesan, tipe="error"){
+  let container = document.getElementById("notification-container");
+  let notif = document.createElement("div");
+  notif.className = "notification " + tipe;
+  notif.innerText = pesan;
+  container.appendChild(notif);
+
+  setTimeout(()=>{
+    notif.style.animation = "slideOut 0.5s forwards";
+    setTimeout(()=> notif.remove(), 500);
+  },3000);
+}
+
+function tarikDana(){
+  let jumlah = parseInt(document.getElementById("jumlah").value || 0);
+  if(jumlah < 50000){
+    showNotif("Minimal penarikan Rp 50.000", "error");
+    return;
+  }
+  if(jumlah > saldo){
+    showNotif("Saldo tidak cukup!", "error");
+    return;
+  }
+  saldo -= jumlah;
+  localStorage.setItem("saldo_" + currentUser, saldo);
+  refreshSaldo();
+  showNotif("Penarikan sebesar " + formatRupiah(jumlah) + " berhasil diproses!", "success");
+}
+  // Load rekening dari daftar.html
+  window.onload = function(){
+    if(currentUser){
+      let data = JSON.parse(localStorage.getItem("user_" + currentUser));
+      if(data){
+        document.getElementById("bankNama").innerText = data.bank;
+        document.getElementById("noRek").innerText = data.rekening;
+        document.getElementById("atasNama").innerText = data.namaRekening;
+      }
+    }
+    refreshSaldo();
+  }
+
+  function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+  }
+</script>
+
+</body>
+</html>

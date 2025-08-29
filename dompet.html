@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struktur Dasar Persis</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body { font-family: Arial, sans-serif; background:white; color:Black; }
+
+/* Tinggi bar tetap */
+:root {
+  --topbar-height: 70px;   /* tinggi topbar */
+  --navbar-height: 70px;   /* tinggi navbar */
+}
+
+/* Konten utama */
+.container {
+  padding-top: calc(var(--topbar-height) + 20px);    /* ruang atas */
+  padding-bottom: calc(var(--navbar-height) + 20px); /* ruang bawah */
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Optional: agar konten selalu scrollable di viewport */
+body {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* TOPBAR */
+.topbar {
+  background:#222;
+  height: 70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 19px;
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:1000;
+}
+.menu-icon {
+  font-size:40px;
+  cursor:pointer;
+  background: gold;
+  padding:5px 10px;
+  border-radius:5px;
+  color:white;
+}
+.logo {height:50px;}
+
+/* SIDEBAR */
+.overlay {
+  position:fixed;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.6);
+  z-index:1999;
+  display:none;
+}
+.overlay.active {display:block;}
+.sidebar {
+  position:fixed; top:0; left:-100%; width:90%; max-width:380px;
+  height:100%; background:#2a2a2a; transition:0.35s; z-index:2000;
+  overflow-y:auto; padding-bottom:30px;
+}
+.sidebar.active {left:0;}
+.sidebar-header {
+  background:#1f1f1f;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.sidebar-header img {height:40px;}
+.close-btn {font-size:38px; cursor:pointer; color:#fff;}
+.menu-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  padding:16px;
+}
+.menu-item {
+  background:#3a3a3a;
+  border-radius:8px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-size:15px;
+  text-decoration:none;
+  color:#fff;
+  transition:0.2s;
+}
+.menu-item:hover {background:gold; color:#111;}
+.menu-item i {font-size:26px;}
+.menu-item.whatsapp i {color:#25D366;}
+.menu-item.telegram i {color:#229ED9;}
+.menu-item.rtp i {color:#ff3b30;}
+.menu-item.turnamen i {color:gold;}
+
+/* NAVBAR BAWAH */
+.navbar {
+  position:fixed; bottom:0; left:0; right:0;
+  height: 70px;
+  background:linear-gradient(to right, orange, gold);
+  display:flex; justify-content:space-around;
+  padding:15px 0; z-index:1000;
+}
+.nav-item {
+  text-align:center; color:white; text-decoration:none; font-size:15px; font-weight:bold;
+}
+.nav-item i {font-size:24px; display:block; margin-bottom:5px;}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: #111;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 14px 0;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+.tab.active {
+  background: #5a3ef2;
+}
+
+.container {
+  padding: 20px;
+}
+
+/* Balance */
+.balance {
+  font-size: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.balance span {
+  font-weight: bold;
+  font-size: 20px;
+}
+.refresh {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+}
+.refresh.spin {
+  animation: spin 1.5s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+h3 {
+  margin: 20px 0 10px;
+  font-size: 16px;
+}
+
+/* Deposit Methods */
+.deposit-methods {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.method {
+  flex: 1;
+  text-align: center;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.method svg {
+  width: 50px;
+  height: 50px;
+  fill: black;
+  position: relative;
+  z-index: 1;
+}
+.method span {
+  display: block;
+  font-weight: bold;
+  margin-top: 8px;
+}
+.method small {
+  color: gray;
+  font-size: 12px;
+}
+.method.active {
+  border-color: gold;
+  box-shadow: 0 0 10px rgba(90,62,242,0.3);
+}
+
+/* Badge hijau & merah */
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  z-index: 2;
+}
+.badge.green { background: #2ecc71; }
+.badge.red { background: #e74c3c; }
+
+/* Promo */
+.promos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.promo {
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  padding: 5px;
+  text-align: center;
+  font-size: 12px;
+  cursor: pointer;
+  background: #fff;
+  transition: 0.2s;
+}
+.promo.active {
+  border-color: #5a3ef2;
+  box-shadow: 0 0 8px rgba(90,62,242,0.3);
+}
+.promo img {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Nominal */
+.nominals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.nominal {
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+  background: #fff;
+  cursor: pointer;
+}
+.nominal.active {
+  border-color: #5a3ef2;
+  background: #f5f3ff;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* Disclaimer */
+.disclaimer {
+  background: #fff5f5;
+  border: 1px solid #ff9999;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Button */
+.btn {
+  display: block;
+  width: 100%;
+  background: gold;
+  color: #fff;
+  font-weight: bold;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 20px 28px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out, transform 0.3s;
+  transform: translateY(-20px);
+  z-index: 9999;
+}
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.toast.error { background: #e74c3c; }
+.toast.success { background: #2ecc71; }
+
+
+
+/* Konten utama */
+.container {
+  padding-top: 90px;   /* topbar height + jarak 20px */
+  padding-bottom: 90px; /* navbar height + jarak 20px */
+  padding-left: 20px;
+  padding-right: 20px;
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <i class="fas fa-bars menu-icon" onclick="toggleSidebar()"></i>
+  <img src="logo.png" alt="Logo" class="logo">
+  <div style="width:40px"></div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <img src="logo.png" alt="Logo">
+    <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+  </div>
+  <div class="menu-grid">
+    <a href="daftar.html" class="menu-item"><i class="fas fa-sign-out-alt"></i>Keluar</a>
+    <a href="akun.html" class="menu-item"><i class="fas fa-user"></i>Akun</a>
+    <a href="#promo" class="menu-item"><i class="fas fa-gift"></i>Promosi</a>
+    <a href="pengumuman.html" class="menu-item"><i class="fas fa-bullhorn"></i>Pengumuman</a>
+    <a href="javascript:void(0)" class="menu-item" onclick="showNotif('Anda Harus Menggunakan PC/Laptop.')">
+      <i class="fas fa-desktop"></i>Versi PC
+    </a>
+    <a href="javascript:void(0)" class="menu-item" onclick="showNotif('Aplikasi Tidak Tersedia.')">
+      <i class="fas fa-download"></i>Download APK
+    </a>
+    <a href="https://wa.me/628123456789" target="_blank" class="menu-item whatsapp"><i class="fab fa-whatsapp"></i>Whatsapp</a>
+    <a href="https://t.me/@JakaGacor" target="_blank" class="menu-item telegram"><i class="fab fa-telegram"></i>Telegram</a>
+    <a href="#rtp" class="menu-item rtp"><i class="fas fa-percentage"></i>RTP Slot</a>
+    <a href="#turnamen" class="menu-item turnamen"><i class="fas fa-trophy"></i>Turnamen</a>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <div class="tab active" onclick="window.location.href='dompet.html'">Deposit</div>
+  <div class="tab" onclick="window.location.href='withdraw.html'">Penarikan</div>
+</div>
+
+
+<div class="container">
+  <!-- Balance -->
+  <div class="balance">
+    Dompet Utama<br>
+    <span>Rp 0,00</span>
+    <svg id="refreshIcon" class="refresh" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12,4V1L8,5l4,4V6c3.31,0,6,2.69,6,6c0,1.3-0.42,2.5-1.13,3.47l1.46,1.46C19.07,15.02,20,13.11,20,11 C20,6.58,16.42,3,12,3c-0.34,0-0.67,0.02-1,0.07V4H12zM6.73,4.93L5.27,6.39C4.41,7.71,4,9.3,4,11c0,4.42,3.58,8,8,8v3l4-4l-4-4v3 c-2.76,0-5-2.24-5-5c0-0.9,0.24-1.74,0.65-2.47L6.73,4.93z"/>
+    </svg>
+  </div>
+
+  <!-- Deposit Methods -->
+  <h3>Pilih Metode Deposit</h3>
+  <div class="deposit-methods">
+    <!-- Auto Bank -->
+    <div class="method active" onclick="selectMethod(this)">
+      <span class="badge green"></span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <path d="M32 6L2 20h60L32 6zm0 6.9L52.7 20H11.3L32 12.9zM10 26v26H6V26h4zm8 0v26h-4V26h4zm8 0v26h-4V26h4zm8 0v26h-4V26h4zm8 0v26h-4V26h4zm8 0v26h-4V26h4zm8 0v26h-4V26h4zM2 54h60v4H2v-4z"/>
+      </svg>
+      <span>Auto Bank</span>
+      <small>Diproses Cepat</small>
+    </div>
+
+    <!-- QRIS -->
+    <div class="method" onclick="selectMethod(this)">
+      <span class="badge green"></span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+        <path d="M4 4h56v56H4V4zm4 4v48h48V8H8zm12 6h8v4h-4v8h-4v-12zm20 0h8v12h-4v-8h-4v-4zm-20 28h4v8h4v4h-8v-12zm20 0h4v12h-8v-4h4v-8z"/>
+      </svg>
+      <span>QRIS</span>
+      <small>(Proses cepat)</small>
+    </div>
+  </div>
+
+  <!-- Promos -->
+  <h3>Pilih Promosi :</h3>
+  <div class="promos">
+    <div class="promo active" onclick="selectPromo(this)">NO BONUS</div>
+    <div class="promo" onclick="selectPromo(this)"><img src="Promo1.jpg" alt="Promosi 1"></div>
+    <div class="promo" onclick="selectPromo(this)"><img src="Promo2.jpg" alt="Promosi 2"></div>
+    <div class="promo" onclick="selectPromo(this)"><img src="Promo3.jpg" alt="Promosi 3"></div>
+    <div class="promo" onclick="selectPromo(this)"><img src="Promo4.jpg" alt="Promosi 4"></div>
+  </div>
+
+  <!-- Nominal -->
+  <h3>Nominal Deposit :</h3>
+  <div class="nominals">
+    <div class="nominal" onclick="selectNominal(this,20000)">20.000</div>
+    <div class="nominal" onclick="selectNominal(this,50000)">50.000</div>
+    <div class="nominal" onclick="selectNominal(this,100000)">100.000</div>
+    <div class="nominal" onclick="selectNominal(this,150000)">150.000</div>
+    <div class="nominal" onclick="selectNominal(this,200000)">200.000</div>
+    <div class="nominal" onclick="selectNominal(this,250000)">250.000</div>
+    <div class="nominal" onclick="selectNominal(this,500000)">500.000</div>
+    <div class="nominal" onclick="selectNominal(this,1000000)">1.000.000</div>
+  </div>
+
+  <!-- Detail Bank -->
+  <div class="bank-info" style="border:2px solid #ddd; border-radius:8px; padding:12px; margin-bottom:20px; background:#f9f9f9;">
+    <h3 style="margin-bottom:8px;">Detail Bank</h3>
+    <p><b>Bank/E-wallet:</b> DANA</p>
+    <p><b>Nama Rekening:</b> 083166597997</p>
+    <p><b>Nomor Rekening:</b> <span id="nomorRek">083166597997</span>
+      <button onclick="copyRekening()" style="padding:4px 8px; border:none; background:#5a3ef2; color:#fff; border-radius:4px; cursor:pointer;">Salin</button>
+    </p>
+  </div>
+
+  <!-- Input Jumlah -->
+  <h3>Jumlah Deposit :</h3>
+  <input type="text" id="jumlah" value="Rp 0">
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    <b>Disclaimer</b><br>
+    1. Jika deposit ingin menggunakan Qris,hubungi admin di Live Chat.     
+    
+    2. Perhatikan titik berwarna di pojok kanan pembayarn, Jika berwarna Hijau maka pembayaran bisa di proses,Dan berwarna merah sedang gangguan /Maintenace.
+    3. Wajib untuk melakukan deposit melalui akun masing-masing, kami tidak bertanggung jawab atas penipuan karena anda deposit melalui QRIS orang lain karena QRIS setiap akun unik.<br>
+    4. Harap melakukan transfer sekali ke setiap QRIS atau nomor VA yang sudah diberikan.<br>
+    5. Khusus pengguna BCA, harap melakukan screenshot transfer jika m-banking anda tidak memiliki fitur inbox untuk berjaga-jaga.
+  </div>
+
+  <!-- Tombol Lanjut -->
+  <button class="btn" onclick="prosesDeposit()">Lanjut</button>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+
+<!-- NAVBAR BAWAH -->
+<div class="navbar">
+  <a href="ui.html" class="nav-item"><i class="fas fa-home"></i>Beranda</a>
+  <a href="dompet.html" class="nav-item"><i class="fas fa-wallet"></i>Deposit</a>
+  <a href="javascript:void(0)" class="nav-item" onclick="openLiveChat()"><i class="fas fa-comments"></i>Live Chat</a>
+  <a href="akun.html" class="nav-item"><i class="fas fa-user"></i>Akun</a>
+</div>
+
+<script>
+  
+  function copyRekening() {
+  let nomor = document.getElementById('nomorRek').innerText;
+  navigator.clipboard.writeText(nomor).then(() => {
+    showToast("Nomor rekening berhasil disalin", "success");
+  }).catch(() => {
+    showToast("Gagal menyalin nomor rekening", "error");
+  });
+}
+
+function selectMethod(el) {
+  document.querySelectorAll('.method').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectPromo(el) {
+  document.querySelectorAll('.promo').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectNominal(el, value) {
+  document.querySelectorAll('.nominal').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('jumlah').value = value;
+}
+
+function showToast(message, type) {
+  let toast = document.getElementById('toast');
+  toast.className = "toast " + type + " show";
+  toast.innerText = message;
+  setTimeout(() => { toast.className = "toast " + type; }, 3000);
+}
+
+function prosesDeposit() {
+  let val = document.getElementById('jumlah').value.replace(/\D/g,'');
+  let jumlah = parseInt(val) || 0;
+
+  if (jumlah < 10000) {
+    showToast("Minimal Deposit Adalah 10.000", "error");
+    return;
+  }
+
+  let metode = document.querySelector('.method.active span:nth-of-type(2)');
+  if(!metode) {
+    showToast("Pilih metode deposit terlebih dahulu", "error");
+    return;
+  }
+
+  let metodeText = metode.innerText;
+
+  showToast("Deposit Berhasil, Lanjutkan Transaksi Anda", "success");
+
+  if(metodeText === "Auto Bank") {
+    setTimeout(()=>{ window.location.href="bank.html"; },1500);
+  } else if(metodeText === "QRIS") {
+    setTimeout(()=>{ window.location.href="qris.html"; },1500);
+  }
+}
+
+// Refresh Balance
+document.getElementById('refreshIcon').addEventListener('click', function() {
+  let icon = this;
+  icon.classList.add('spin');
+  setTimeout(() => {
+    icon.classList.remove('spin');
+    showToast("Berhasil Refresh Balance", "success");
+  }, 1500);
+});
+  
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("active");
+  document.getElementById("overlay").classList.toggle("active");
+}
+
+function openLiveChat() {
+  if (window.LiveChatWidget) {
+    LiveChatWidget.call("maximize");
+  } else {
+    alert("LiveChat belum siap.");
+  }
+}
+
+function showNotif(msg) {
+  alert(msg); // versi sederhana
+}
+</script>
+
+</body>
+</html>
